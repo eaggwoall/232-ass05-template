@@ -29,7 +29,7 @@ std::string printLegacyData(LegacyData data, char type) {
         result = std::format("{:.2f}", data.d);
     }
     if(type == 'c'){
-        if(data.cPtr != NULL){
+        if(data.cPtr != nullptr){
             result = std::format("{}", data.cPtr);
         } else {
             result = "nullptr";
@@ -44,7 +44,6 @@ std::string printLegacyData(LegacyData data, char type) {
 
 /// Initializes a structNode with value, type indicator, and nullptr nextPtr.
 void initStructNode(structNode* nPtr, LegacyData val, char type) {
-    // TODO: Check if nPtr is nullptr before assigning fields
     if (nPtr == nullptr) {
         return;
     }
@@ -59,7 +58,6 @@ void initStructNode(structNode* nPtr, LegacyData val, char type) {
 /// Links Node 1 -> Node 2 -> nullptr
 /// Returns pointer to Node 1.
 structNode* createTwoStructNodes() {
-    // TODO: Allocate dynamically using new, initialize both nodes, link them, and return head]
     LegacyData firstVal;
     firstVal.i = 5;
 
@@ -72,7 +70,7 @@ structNode* createTwoStructNodes() {
     initStructNode(first, firstVal, 'i');
     initStructNode(second, secondVal, 'd');
 
-    first->nextPtr=second;
+    first->nextPtr = second;
     return first;
 }
 
